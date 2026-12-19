@@ -27,8 +27,8 @@ struct Settings {
     double elasticdensity{};
     double elasticratio{}; 
     double poissonratio{}; 
-    double lame1{};
-    double lame2{};
+    double lame1{}; ///< first Lame constant lambda = E nu / ((1+nu)(1-2nu))
+    double lame2{}; ///< second Lame constant (shear modulus) mu = E / (2(1+nu))
 
     // gravity
     Eigen::Vector3d gravity; ///< Gravity
