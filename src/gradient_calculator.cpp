@@ -1,6 +1,8 @@
 #include "gradient_calculator.hpp"
 #include "weight.hpp"
 
+namespace mps::elastic {
+
 GradientCalculator::GradientCalculator(double& re){
     this->re  = re;
 }
@@ -26,3 +28,4 @@ void GradientCalculator::calc(std::vector<Particle>& particles){
     }
 }
 
+} // namespace mps::elastic

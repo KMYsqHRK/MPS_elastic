@@ -4,6 +4,8 @@
 #include <argparse/argparse.hpp>
 #include <filesystem>
 
+using namespace mps::elastic; // engine symbols live in namespace mps::elastic
+
 using std::cerr;
 using std::cout;
 using std::endl;

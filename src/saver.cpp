@@ -1,5 +1,7 @@
 #include "saver.hpp"
 
+namespace mps::elastic {
+
 namespace fs = std::filesystem;
 
 Saver::Saver(const fs::path& dir) {
@@ -23,3 +25,5 @@ void Saver::save(const MPS& mps, const double time) {
 
     fileNumber++;
 }
+
+} // namespace mps::elastic

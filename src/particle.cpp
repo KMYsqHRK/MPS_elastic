@@ -1,4 +1,6 @@
 #include "particle.hpp"
+
+namespace mps::elastic {
 Particle::Particle(int id, ParticleType type, Eigen::Vector3d pos, Eigen::Vector3d vel, double ang, double angularvel) {
     this->id       = id;
     this->type     = type;
@@ -22,3 +24,5 @@ double Particle::inverseDensity(double& density) const {
         return 0;
     }
 }
+
+} // namespace mps::elastic

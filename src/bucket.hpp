@@ -7,6 +7,8 @@
 #include <iostream>
 #include <vector>
 
+namespace mps::elastic {
+
 /**
  * @brief Class for bucket for neighbor search
  *
@@ -33,3 +35,5 @@ public:
      */
     void storeParticles(std::vector<Particle>& particles);
 };
+
+} // namespace mps::elastic

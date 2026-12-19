@@ -1,8 +1,12 @@
+#pragma once
+
 #include "bucket.hpp"
 #include "domain.hpp"
 #include "particle.hpp"
 
 #include <vector>
+
+namespace mps::elastic {
 
 class NeighborSearcher {
 public:
@@ -17,3 +21,5 @@ private:
     Domain domain;
     Bucket bucket;
 };
+
+} // namespace mps::elastic

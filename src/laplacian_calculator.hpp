@@ -1,7 +1,11 @@
+#pragma once
+
 #include "particle.hpp"
 #include <vector>
 #include <Eigen/Dense>
 #include <Eigen/Geometry>
+
+namespace mps::elastic {
 
 class LaplacianCalculator {
 public:
@@ -12,3 +16,5 @@ public:
 private:
     double re;
 };
+
+} // namespace mps::elastic

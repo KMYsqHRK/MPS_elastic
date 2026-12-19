@@ -7,6 +7,8 @@
 #include <fstream>
 #include <vector>
 
+namespace mps::elastic {
+
 /**
  * ParticlesExporter class
  *
@@ -30,3 +32,5 @@ private:
     );
     static void dataArrayEnd(std::ofstream& ofs);
 };
+
+} // namespace mps::elastic

@@ -6,6 +6,8 @@
 
 #include <filesystem>
 
+namespace mps::elastic {
+
 /**
  * Saver class
  *
@@ -28,3 +30,5 @@ public:
 
 private:
 };
+
+} // namespace mps::elastic

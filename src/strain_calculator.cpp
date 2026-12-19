@@ -1,6 +1,8 @@
 #include "strain_calculator.hpp"
 #include "weight.hpp"
 
+namespace mps::elastic {
+
 StrainCalculator::StrainCalculator(double& re) {
     this->re = re;
 }
@@ -30,3 +32,5 @@ void StrainCalculator::calc(std::vector<Particle>& particles) {
         }
     }
 }
+
+} // namespace mps::elastic

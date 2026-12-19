@@ -1,6 +1,8 @@
 #include "laplacian_calculator.hpp"
 #include "weight.hpp"
 
+namespace mps::elastic {
+
 LaplacianCalculator::LaplacianCalculator(double& re){
     this->re  = re;
 }
@@ -25,3 +27,5 @@ void LaplacianCalculator::calc(std::vector<Particle>& particles){
         }
     }
 }
+
+} // namespace mps::elastic

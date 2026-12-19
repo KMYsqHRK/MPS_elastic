@@ -1,7 +1,11 @@
+#pragma once
+
 #include "particle.hpp"
 #include <vector>
 #include <Eigen/Dense>
 #include <Eigen/Geometry>
+
+namespace mps::elastic {
 
 class DivergenceCalculator {
 public:
@@ -13,3 +17,5 @@ private:
     int dim;
     double re;
 };
+
+} // namespace mps::elastic

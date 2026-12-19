@@ -4,6 +4,8 @@
 #include "common.hpp"
 #include <vector>
 
+namespace mps::elastic {
+
 /**
  * @brief Enum class for particle type
  */
@@ -46,6 +48,9 @@ public:
     Eigen::Vector3d initialposition;                               ///< position of the particle
     Eigen::Vector3d velocity;                               ///< velocity of the particle
     Eigen::Vector3d acceleration = Eigen::Vector3d::Zero(); ///< acceleration of the particle
+    /// External acceleration (e.g. fluid force / particle mass) given by a coupling layer.
+    /// Added together with gravity in MPS::calgravity(). Zero in standalone runs.
+    Eigen::Vector3d externalAcceleration = Eigen::Vector3d::Zero();
     double angle = 0;
     double angularvelocity = 0;
     double angurlaracceleration  = 0;
@@ -76,3 +81,5 @@ public:
      */
     double inverseDensity(double& density) const;
 };
+
+} // namespace mps::elastic

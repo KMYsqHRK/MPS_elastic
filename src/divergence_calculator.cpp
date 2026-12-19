@@ -1,6 +1,8 @@
 #include "divergence_calculator.hpp"
 #include "weight.hpp"
 
+namespace mps::elastic {
+
 DivergenceCalculator::DivergenceCalculator(int& dim, double& re){
     this->dim = dim;
     this->re  = re;
@@ -26,3 +28,5 @@ void DivergenceCalculator::calc(std::vector<Particle>& particles, double& n0){
     }
 }
 }
+
+} // namespace mps::elastic

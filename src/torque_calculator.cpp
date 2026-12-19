@@ -1,6 +1,8 @@
 #include "torque_calculator.hpp"
 #include "weight.hpp"
 
+namespace mps::elastic {
+
 TorqueCalculator::TorqueCalculator(int& dim, double& re, double& l0, double& lame2){
     this->dim   = dim  ;
     this->re    = re   ;
@@ -34,3 +36,5 @@ void TorqueCalculator::calc(std::vector<Particle>& particles, double& n0){
         }
     }
 }
+
+} // namespace mps::elastic

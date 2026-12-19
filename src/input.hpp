@@ -6,6 +6,8 @@
 
 #include <vector>
 
+namespace mps::elastic {
+
 /**
  * @brief Represents the input data for MPS simulation.
  */
@@ -14,3 +16,5 @@ struct Input {
     std::vector<Particle> particles; ///< Initial particles arrangement in the simulation
     double startTime{};              ///< Start time of the simulation
 };
+
+} // namespace mps::elastic

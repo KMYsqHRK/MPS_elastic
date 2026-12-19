@@ -2,6 +2,8 @@
 
 #include <cassert>
 
+namespace mps::elastic {
+
 double weight(double dis, double re) {
     assert(dis > 0.0);
 
@@ -12,3 +14,5 @@ double weight(double dis, double re) {
         return (re / dis) - 1.0;
     }
 }
+
+} // namespace mps::elastic
