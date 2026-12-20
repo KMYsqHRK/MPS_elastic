@@ -6,6 +6,8 @@
 #include <Eigen/Dense>
 #include <filesystem>
 
+namespace mps::elastic {
+
 /**
  * @brief Struct for settings of calculation
  *
@@ -46,3 +48,5 @@ struct Settings {
     // i/o
     std::filesystem::path profPath; ///< Path for input particle file
 };
+
+} // namespace mps::elastic

@@ -2,6 +2,8 @@
 
 #include "bucket.hpp"
 
+namespace mps::elastic {
+
 NeighborSearcher::NeighborSearcher(const double& re, const Domain& domain, const size_t& particleSize) {
     this->re     = re;
     this->domain = domain;
@@ -44,3 +46,5 @@ void NeighborSearcher::setNeighbors(std::vector<Particle>& particles) {
         }
     }
 }
+
+} // namespace mps::elastic

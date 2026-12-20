@@ -7,6 +7,8 @@
 #include <utility>
 #include <vector>
 
+namespace mps::elastic {
+
 /**
  * @brief Class for loading setting file and particle file
  *
@@ -24,3 +26,5 @@ private:
 
     std::pair<double, std::vector<Particle>> loadParticleProf(const std::filesystem::path& profPath);
 };
+
+} // namespace mps::elastic

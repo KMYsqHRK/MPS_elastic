@@ -5,6 +5,8 @@
 #include <iostream>
 #include <yaml-cpp/yaml.h>
 
+namespace mps::elastic {
+
 using std::cerr;
 using std::cout;
 using std::endl;
@@ -125,3 +127,5 @@ std::pair<double, std::vector<Particle>> Loader::loadParticleProf(const fs::path
 
     return {startTime, particles};
 }
+
+} // namespace mps::elastic

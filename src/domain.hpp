@@ -2,6 +2,8 @@
 
 #include "common.hpp"
 
+namespace mps::elastic {
+
 /**
  * @brief represents the domain of the simulation
  */
@@ -16,3 +18,5 @@ public:
     double zMax; ///< maximum z coordinate of the domain
     double xLength, yLength, zLength;
 };
+
+} // namespace mps::elastic

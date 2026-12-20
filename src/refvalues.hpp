@@ -2,6 +2,8 @@
 
 #include "common.hpp"
 
+namespace mps::elastic {
+
 /**
  *  @brief Struct for reference values of MPS method
  */
@@ -20,3 +22,5 @@ public:
      */
     RefValues(int dim, double particleDistance, double re);
 };
+
+} // namespace mps::elastic

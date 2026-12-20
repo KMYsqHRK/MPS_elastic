@@ -1,5 +1,7 @@
 #include "bucket.hpp"
 
+namespace mps::elastic {
+
 using std::cerr;
 using std::endl;
 
@@ -75,3 +77,5 @@ void Bucket::storeParticles(std::vector<Particle>& particles) {
         last[iBucket] = p.id;
     }
 }
+
+} // namespace mps::elastic

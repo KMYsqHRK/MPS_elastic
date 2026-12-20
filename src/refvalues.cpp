@@ -6,6 +6,8 @@
 #include <cmath>
 #include <utility>
 
+namespace mps::elastic {
+
 RefValues::RefValues(int dim, double particleDistance, double re) {
     assert(dim == 2 || dim == 3);
     assert(particleDistance < re);
@@ -36,3 +38,5 @@ RefValues::RefValues(int dim, double particleDistance, double re) {
     }
     this->lambda /= this->n0;
 }
+
+} // namespace mps::elastic

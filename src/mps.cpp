@@ -5,6 +5,8 @@
 
 #include <queue>
 
+namespace mps::elastic {
+
 using std::cerr;
 using std::endl;
 
@@ -90,7 +92,7 @@ void MPS::calgravity() {
 #pragma omp parallel for
     for (auto& p : particles) {
         if (p.type == ParticleType::Elastic) {
-            p.acceleration = settings.gravity;//加速度の初期化
+            p.acceleration = settings.gravity + p.externalAcceleration;//加速度の初期化 (+ 連成層からの外力)
         }
     }
 }
@@ -218,3 +220,5 @@ void MPS::upgradeNeighbors() {
         }
     }
 }
+
+} // namespace mps::elastic

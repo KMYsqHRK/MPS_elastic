@@ -4,6 +4,8 @@
 
 #include <Eigen/Dense>
 
+namespace mps::elastic {
+
 Hamiltonian::Hamiltonian(int& dim, double& re, double& lame1, double& lame2, double& rho){
     this->dim = dim;
     this->re  = re;
@@ -50,3 +52,5 @@ void Hamiltonian::update_acc(std::vector<Particle>& particles){
         pi.Ai.setZero();//initialize PJstress and Ai
     }
 }
+
+} // namespace mps::elastic

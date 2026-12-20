@@ -5,6 +5,8 @@
 #include <iostream>
 #include <sstream>
 
+namespace mps::elastic {
+
 using std::cerr;
 using std::endl;
 namespace fs = std::filesystem;
@@ -147,3 +149,5 @@ void ParticlesExporter::dataArrayBegin(
 void ParticlesExporter::dataArrayEnd(std::ofstream& ofs) {
     ofs << "</DataArray>" << endl;
 }
+
+} // namespace mps::elastic

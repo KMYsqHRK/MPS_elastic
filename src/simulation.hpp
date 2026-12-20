@@ -11,6 +11,8 @@
 #include <sstream>
 #include <string>
 
+namespace mps::elastic {
+
 /**
  * Simulation class
  *
@@ -65,3 +67,5 @@ private:
     // NOTE: If this function is also needed in other classes, it should be moved to a separate file.
     std::string getCurrentTimeString();
 };
+
+} // namespace mps::elastic

@@ -6,6 +6,8 @@
 #include <iostream>
 #include <memory>
 
+namespace mps::elastic {
+
 using std::cerr;
 using std::cout;
 using std::endl;
@@ -114,3 +116,5 @@ std::string Simulation::getCurrentTimeString() {
 
     return formattedTimeString;
 }
+
+} // namespace mps::elastic

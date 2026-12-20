@@ -19,6 +19,8 @@
 #include <memory>
 #include <vector>
 
+namespace mps::elastic {
+
 /***
  * @brief MPS simulation class
  *
@@ -65,3 +67,5 @@ private:
      */
     void calCourant();
 };
+
+} // namespace mps::elastic
