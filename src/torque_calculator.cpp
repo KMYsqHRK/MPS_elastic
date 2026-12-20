@@ -27,7 +27,9 @@ void TorqueCalculator::calc(std::vector<Particle>& particles, double& n0){
                     Eigen::Affine3d rot;
                     rot = Eigen::AngleAxisd(ne.localangle, Eigen::Vector3d(0, 0, 1));
                     v = (rot * (pj.initialposition - pi.initialposition)).cross(ne.sheerstrain);
-                    double a = dim * lame2 * l0 * l0 * weight(ne.initialdistance, re);//ここは完全に間違ってた！！←この値が小さすぎる * weight(ne.initialdistance, re) をのぞいた。
+                    // Moment (r_ij / 2) x f_ij of the pair force f_ij = 2 mu (2d / n0) l0^d u_ij w / r^2 used in
+                    // MPS::calacceleration, so that angular momentum is conserved.
+                    double a = 2 * dim * lame2 * l0 * l0 * weight(ne.initialdistance, re);//ここは完全に間違ってた！！←この値が小さすぎる * weight(ne.initialdistance, re) をのぞいた。
                     double b = n0 * ne.initialdistance * ne.initialdistance;
                     tor += (v.z() * a / b);//あっていると思う。
                 }

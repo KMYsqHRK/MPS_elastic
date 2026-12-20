@@ -101,7 +101,13 @@ void MPS::calacceleration() {
 #pragma omp parallel for
     for (auto& p : particles){
         if (p.type == ParticleType::Elastic) {
-            p.acceleration += (settings.lame1 * p.gradient / refValuesForGradient.n0 + 2 * settings.lame2 * p.Laplacian / refValuesForLaplacian.n0) * settings.dim / settings.elasticdensity;
+            // div(sigma) = lambda grad(div u) + 2 mu div(eps).
+            // p.gradient * d / n0 -> grad(div u).
+            // p.Laplacian sums the rotation-free relative displacement u_ij w / r^2; with the standard MPS
+            // normalisation 2d / n0 it gives div(eps) (= (lap u + grad div u) / 2), so the shear term is
+            // 2 mu * (2d / n0) * Laplacian. Without the factor 2 the whole elastic force was half of
+            // Navier's equation.
+            p.acceleration += (settings.lame1 * p.gradient / refValuesForGradient.n0 + 2 * settings.lame2 * 2 * p.Laplacian / refValuesForLaplacian.n0) * settings.dim / settings.elasticdensity;
         } 
     }
 }

@@ -19,7 +19,10 @@ void GradientCalculator::calc(std::vector<Particle>& particles){
                     continue;
                 if (particles[ne.id].type != ParticleType::Ghost){
                     Particle& pj = particles[ne.id];
-                    double dij = (pi.divergence + pj.divergence)/2 ;
+                    // Symmetric (momentum-conserving) form, as for the pressure gradient in MPS:
+                    // sum (phi_i + phi_j) r_ij w / r^2 -> (n0/d) grad(phi) inside the body.
+                    // Halving it, as before, gave only half of the lambda grad(div u) term.
+                    double dij = pi.divergence + pj.divergence;
                     grad += dij * (pj.position - pi.position) * weight(ne.initialdistance, re) / (ne.distance * ne.initialdistance);
                 }
             }
