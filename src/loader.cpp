@@ -54,7 +54,7 @@ Settings Loader::loadSettingYaml(const fs::path& settingPath) {
     s.elasticratio         = yaml["elasticratio"].as<double>();
     s.poissonratio         = yaml["poissonratio"].as<double>();
     s.lame1                = s.elasticratio * s.poissonratio / ((1 + s.poissonratio)*(1 - 2*s.poissonratio));
-    s.lame2                = s.elasticratio / 2 * (1 + s.poissonratio);
+    s.lame2                = s.elasticratio / (2 * (1 + s.poissonratio)); // shear modulus mu = E / (2(1+nu))
 
     // gravity
     s.gravity[0] = yaml["gravity"][0].as<double>();
